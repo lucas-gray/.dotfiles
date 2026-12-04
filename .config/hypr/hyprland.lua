@@ -2,7 +2,7 @@
 ---- REQUIRE ----
 -----------------
 
-require 'colors/rose-pine'
+local theme = require 'colors/rose-pine'
 
 ------------------
 ---- MONITORS ----
@@ -87,8 +87,16 @@ hl.config {
     border_size = 2,
 
     col = {
-      active_border = { colors = { rose, pine, love, iris }, angle = 90 },
-      inactive_border = muted,
+      active_border = {
+        colors = {
+          theme.rose,
+          theme.pine,
+          theme.love,
+          theme.iris,
+        },
+        angle = 90,
+      },
+      inactive_border = theme.muted,
     },
 
     resize_on_border = false,
@@ -187,7 +195,7 @@ hl.bind(mainMod .. ' + RETURN', hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. ' + Q', hl.dsp.window.close())
 hl.bind(mainMod .. ' + SHIFT + Q', hl.dsp.exec_cmd "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 hl.bind(mainMod .. ' + SHIFT + SPACE', hl.dsp.window.float { action = 'toggle' })
-hl.bind(mainMod .. ' + SPACE', hl.dsp.exec_cmd 'pkill wofi || wofi', { release = false })
+hl.bind(mainMod .. ' + SPACE', hl.dsp.exec_cmd 'qs ipc call launcher toggle')
 hl.bind(mainMod .. ' + P', hl.dsp.window.pseudo())
 hl.bind(mainMod .. ' + F', hl.dsp.window.fullscreen { action = 'toggle' })
 hl.bind(mainMod .. ' + SLASH', hl.dsp.layout 'togglesplit') -- dwindle only
