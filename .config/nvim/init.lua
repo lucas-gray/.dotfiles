@@ -352,6 +352,9 @@ do
 
   ---@type table<string, vim.lsp.Config>
   local servers = {
+    -- C
+    clangd = {},
+
     -- Python
     ty = {}, -- Type checker & LSP
     ruff = {}, -- Linter & formatter
