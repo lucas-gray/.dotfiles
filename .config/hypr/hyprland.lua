@@ -14,7 +14,7 @@ hl.monitor {
   position = 'auto',
   scale = 2,
   bitdepth = 8,
-  cm = 'auto',
+  supports_wide_color = -1,
 }
 
 -- Unscale Xwayland
@@ -200,6 +200,8 @@ hl.bind(mainMod .. ' + P', hl.dsp.window.pseudo())
 hl.bind(mainMod .. ' + F', hl.dsp.window.fullscreen { action = 'toggle' })
 hl.bind(mainMod .. ' + SLASH', hl.dsp.layout 'togglesplit') -- dwindle only
 hl.bind(mainMod .. ' + B', hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. ' + SHIFT + 3', hl.dsp.exec_cmd 'grim - | wl-copy')
+hl.bind(mainMod .. ' + SHIFT + 4', hl.dsp.exec_cmd 'grim -g "$(slurp)" - | wl-copy')
 
 -- Move focus with mainMod + hjkl
 hl.bind(mainMod .. ' + H', hl.dsp.focus { direction = 'left' })
